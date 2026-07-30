@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local datasets and generated outputs
+datasets/
+fractal_backgrounds/
+synth_*_output/
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Local tabular inputs and generated reports
+*.xlsx
+event_inventory_*.txt
+event_inventory_*.csv

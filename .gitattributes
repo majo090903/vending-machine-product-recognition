@@ -1,0 +1,10 @@
+# Preserve the original archived Python source bytes exactly.
+*.py -text whitespace=cr-at-eol
+
+# Normalize newly authored repository documentation.
+README.md text eol=lf
+CONTRIBUTING.md text eol=lf
+RIGHTS.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+ORIGINAL_CODE_SHA256.txt text eol=lf
