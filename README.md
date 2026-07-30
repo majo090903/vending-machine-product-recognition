@@ -190,12 +190,38 @@ This command assumes it is run from the `yolov7/` directory in the sibling-folde
 
 ### 6. Fuse detections and export inventory
 
+Both fusion scripts expect the original price workbook at this exact archived path:
+
+```text
+/home/majo/yolov7/runs/detect/testset/60_product_prices_usd (2).xlsx
+```
+
+The workbook must contain these columns exactly:
+
+| Column | Purpose |
+|---|---|
+| `Class Number` | YOLO class ID used by the detector. |
+| `Product Name` | Display name used in inventory output. |
+| `Price (USD)` | Unit price used to calculate inventory value. |
+
+They also read the five detection-label directories below:
+
+```text
+/home/majo/yolov7/runs/detect/testset/old/cam0_results/labels/
+/home/majo/yolov7/runs/detect/testset/old/cam1_results/labels/
+/home/majo/yolov7/runs/detect/testset/old/cam2_results/labels/
+/home/majo/yolov7/runs/detect/testset/old/cam3_results/labels/
+/home/majo/yolov7/runs/detect/testset/old/cam4_results/labels/
+```
+
+After those prerequisites exist, run:
+
 ```bash
 python event_fusion.py
 python eventfusioncsv.py
 ```
 
-The original fusion rule starts with all detections from camera 2. A side camera can add one instance of a class only when camera 2 did not detect that class.
+The scripts write `event_inventory_cam2dominates.txt` and `event_inventory_cam2dominates.csv` into the current working directory. The original fusion rule starts with all detections from camera 2. A side camera can add one instance of a class only when camera 2 did not detect that class.
 
 ## Configuration notes
 
